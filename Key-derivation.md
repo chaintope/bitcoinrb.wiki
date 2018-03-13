@@ -1,4 +1,4 @@
-bitcoinrb supports key derivation using [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
+bitcoinrb supports key derivation using [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki), [BIP49](https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki), [BIP84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki).
 
 # Mnemonic code for generating deterministic keys
 
@@ -41,7 +41,9 @@ seed = mnemonic.mnemonic.to_seed(word_list, passphrase: 'TREZOR')
 => 7b4a10be9d98e6cba265566db7f136718e1398c71cb581e1b2f464cac1ceedf4f3e274dc270003c670ad8d02c4558b2f8e39edea2775c9e232c7cb798b069e88
 ```
 
-## Key derivation
+# Key derivation
+
+BIP32 based key derivation is possible as follows.
 
 ```ruby
 # create new master key.
@@ -67,4 +69,25 @@ ext_privkey = ext_privkey = Bitcoin::ExtKey.from_base58('xprv9xAaazaeccMiuHCTmFX
 
 # recover extended public key from serialized one
 ext_pubkey = Bitcoin::ExtPubkey.from_base58('xpub6B9vzW7YSyv27mGvsH43t6wn3MfmVAjWPVp7Nhjox4htbDYvz5ziCL59kFGzpowJG9PusKfGuBC5M4VtAyign9k8JdkeK6uqeCcGKzorvuV')
+```
+## Key derivation for BIP49
+
+BIP49 defines the key derivation specification for P2WPKH-nested-in-P2SH account.The key derivation method is the same as above, but the generated address will change. If depth 1 is `49'`, the address generated in the lower hierarchy will be the address of P2WPKH nested in P2SH.
+
+```ruby
+# m/49'/1'/0'/0/0
+key = master_key.derive(2**31 + 49).derive(2**31 + 1).derive(2**31).derive(0).derive(0)
+key.addr
+=> 36NvZTcMsMowbt78wPzJaHHWaNiyR73Y4g # P2WPKH-nested-in-P2SH address
+```
+
+## Key derivation for BIP84
+
+BIP49 defines the key derivation specification for P2WPKH account.The key derivation method is the same as above, but the generated address will change. If depth 1 is `84'`, the address generated in the lower hierarchy will be the address of P2WPKH.
+
+```ruby
+# m/49'/0'/0'/0/0
+key = master_key.derive(2**31 + 84).derive(2**31).derive(2**31).derive(0).derive(0)
+key.addr
+=> bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu # P2WPKH address
 ```
