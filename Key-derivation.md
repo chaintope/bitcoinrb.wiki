@@ -86,7 +86,7 @@ key.addr
 BIP49 defines the key derivation specification for P2WPKH account.The key derivation method is the same as above, but the generated address will change. If depth 1 is `84'`, the address generated in the lower hierarchy will be the address of P2WPKH.
 
 ```ruby
-# m/49'/0'/0'/0/0
+# m/84'/0'/0'/0/0
 key = master_key.derive(2**31 + 84).derive(2**31).derive(2**31).derive(0).derive(0)
 key.addr
 => bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu # P2WPKH address
