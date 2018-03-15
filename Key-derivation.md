@@ -50,7 +50,7 @@ BIP32 based key derivation is possible as follows.
 master_key = Bitcoin::ExtKey.generate_master(seed)
 
 # derive path 'm/0H'
-key = @master_key.derive(2**31)
+key = @master_key.derive(0, true)
 
 # derive path 'm/0H/1'
 child_key = key.derive(1)
@@ -76,7 +76,7 @@ BIP49 defines the key derivation specification for P2WPKH-nested-in-P2SH account
 
 ```ruby
 # m/49'/1'/0'/0/0
-key = master_key.derive(2**31 + 49).derive(2**31 + 1).derive(2**31).derive(0).derive(0)
+key = master_key.derive(49, true).derive(1, true).derive(0, true).derive(0).derive(0)
 key.addr
 => 36NvZTcMsMowbt78wPzJaHHWaNiyR73Y4g # P2WPKH-nested-in-P2SH address
 ```
@@ -87,7 +87,7 @@ BIP49 defines the key derivation specification for P2WPKH account.The key deriva
 
 ```ruby
 # m/84'/0'/0'/0/0
-key = master_key.derive(2**31 + 84).derive(2**31).derive(2**31).derive(0).derive(0)
+key = master_key.derive(84, true).derive(0, true).derive(0, true).derive(0).derive(0)
 key.addr
 => bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu # P2WPKH address
 ```
