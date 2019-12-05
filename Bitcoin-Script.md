@@ -70,6 +70,6 @@ interpreter = Bitcoin::ScriptIntepreter.new(flags: Bitcoin::STANDARD_SCRIPT_VERI
 interpreter.verify_script(script_sig, script_pubkey)
 # if success return true, otherwise false
 
-if using segwit transaction, specify witness data.
+# if using segwit transaction, specify witness data.
 interpreter.verify_script(script_sig, script_pubkey, witness)
 ```
