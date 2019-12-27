@@ -39,11 +39,11 @@ sig_hash = tx.sighash_for_input(input_index, script_pubkey)
 ## if use other sighash, you can specify hash_type option
 sig_hash = tx.sighash_for_input(input_index, script_pubkey, hash_type: Bitcoin::SIGHASH_TYPE[:single])
 ## if sign segwit input, you must specifiy sig_version and amount(value of satoshi)
-sig_hash = tx.sighash_for_input(input_index, script_pubkey, sig_version: :witness_v0, 16000)
+sig_hash = tx.sighash_for_input(input_index, script_pubkey, sig_version: :witness_v0, amount: 16000)
 
 ## generate signature
 key = Bitcoin::Key.from_base58('xxxxxx')
-signature = key.sign(sigh_hash) + [Bitcoin::SIGHASH_TYPE[:all]].pack('C')
+signature = key.sign(sig_hash) + [Bitcoin::SIGHASH_TYPE[:all]].pack('C')
 
 ## set signature to input for legacy tx
 tx.in[0].script_sig << signature
