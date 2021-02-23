@@ -21,6 +21,13 @@ puts tx.tx.txid
 => 'c764b7556b3a689b0f691242967bfd3216c632e57503b0dd48d9e61db023d869'
 ```
 
+For message data containing header (e.g magic bytes, checksum), you can use `Bitcoin::Message::Base#form_pkt` to parse and create the corresponding message object.
+
+```ruby
+msg = Bitcoin::Message::Base.from_pkt('0b11090776657273696f6e000000000067000000613c82ee7f1101000000000000000000cf31455900000000080000000000000000000000000000000000ffff7f000001479d080000000000000000000000000000000000ffff7f000001479d40abec703bf6eeba112f626974636f696e72623a302e312e302f0000000000'.htb)
+=> #<Bitcoin::Message::Version:0x000055d271652978>
+```
+
 # Generate payload
 
 Each class that inherits the `Bitcoin::Message::Base` class generates a message payload using the `to_payload` method.
