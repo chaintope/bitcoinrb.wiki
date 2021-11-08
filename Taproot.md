@@ -94,7 +94,7 @@ When unlocking using script-path, provide as witness the script to be used for u
 
 The proof is composed of the parity bit that represents the even/odd Y-coordinate of the P2TR public key, the internal public key, and the leaf version, which together form the Control Block, which is set to witness.
 
-In this case, we will use `script2` from above to unlock it. To create a transaction that unlocks using script-path:
+In this case, we will use `leaf2` from above to unlock it. To create a transaction that unlocks using script-path:
 
 ```ruby
 # Create Tx
@@ -104,7 +104,7 @@ tx.out << Bitcoin::TxOut.new(value: 90_000, script_pubkey: script_pubkey)
 
 # Calculate sighash
 prevouts = [Bitcoin::TxOut.new(value: 100_000, script_pubkey: script_pubkey)]
-opts = {leaf_hash: builder.leaf_hash(script2)} # script pathではleaf hashにもコミットするためオプションで渡す
+opts = {leaf_hash: leaf2.leaf_hash} # script pathではleaf hashにもコミットするためオプションで渡す
 sighash = tx.sighash_for_input(0, sig_version: :tapscript, prevouts: prevouts, hash_type: Bitcoin::SIGHASH_TYPE[:default], opts: opts)
 
 # Calculate schnorr signature
