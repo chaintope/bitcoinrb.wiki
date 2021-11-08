@@ -111,12 +111,12 @@ sighash = tx.sighash_for_input(0, sig_version: :tapscript, prevouts: prevouts, h
 sig = key2.sign(sighash, algo: :schnorr)
 
 # Set items to need unlock to witness
-## Set script2 unlock item(signature)
+## Set leaf2 unlock item(signature)
 tx.in[0].script_witness.stack << sig
-## Set script2
-tx.in[0].script_witness.stack << script2.to_payload
-## Set control block that prove script2 is included in the tree.
-tx.in[0].script_witness.stack << builder.control_block(script2)
+## Set leaf2
+tx.in[0].script_witness.stack << leaf2.script.to_payload
+## Set control block that prove leaf2 is included in the tree.
+tx.in[0].script_witness.stack << builder.control_block(leaf2)
 
 # Output tx payload.
 tx.to_hex
