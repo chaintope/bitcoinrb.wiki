@@ -88,6 +88,27 @@ tx.in[0].script_witness.stack << sig
 tx.to_hex
 ```
 
+### Generate tweaked key
+
+If you need to generate tweaked public key and private key from internal key and merkle root, you can use following methods:
+
+```ruby
+merkle_root = '5b75adecf53548f3ec6ad7d78383bf84cc57b55a3127c72b9a2481752dd88b21'
+
+internal_private_key = Bitcoin::Key.new(priv_key: 'your private key')
+
+# Generate tweaked private key
+tweaked_private_key = Bitcoin::Taproot.tweak_private_key(internal_private_key, merkle_root)
+
+internal_public_key = Bitcoin::Key.new(pubkey: 'your public key')
+
+# Generate tweaked public key
+tweaked_public_key = Bitcoin::Taproot.tweak_public_key(internal_public_key, merkle_root)
+
+# Calculate tweak value itself
+tweak = Bitcoin::Taproot.tweak(internal_public_key, merkle_root)
+```
+
 ## script-path spending
 
 When unlocking using script-path, provide as witness the script to be used for unlocking, the internal public key, and a proof that the script is included in the tree. In addition to that, the elements needed to unlock the script.
@@ -158,3 +179,17 @@ If you simply want to verify the signature of Tx, you can do so using `Tx#verify
 tx.verify_input_sig(index, prevouts[index].script_pubkey, amount: prevouts[index].value, flags: flags, prevouts: prevouts)
 => true
 ```
+
+# Extension of existing classes
+
+The existing classes have been extended with the following Taproot-related features.
+
+* `Bitcoin::Key`
+   * Add `x_only_pubkey` method to return the x-corodinate only public key (hex format).
+   * Add `from_xonly_pubkey` class method to generate a `Bitcoin::Key` object from x-only public key.
+   * `sign` method supports the `:algo` keyword argument to specify the signature algorithm, and generates a Schnoor signature with `:shcnorr`.
+* `Bitcoin::Script`
+   * Add `pt2r?` method to check whether the script is a P2TR scriptPubkey or not.
+   * `to_addr` method now returns Bech32m address if the script is P2TR.
+* `Bitcoin::Tx`
+   * `sighash_for_input` and `verify_input_sig` now support P2TR output.
