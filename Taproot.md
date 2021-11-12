@@ -53,11 +53,11 @@ In this case, the script tree would be constructed as follows:
 A    B
 ```
 
-## Spends P2TR output
+# Spends P2TR output
 
 Let's try to use the P2TR UTXO that we created in the previous section. P2TR UTXO can be unlocked by either key-path or script-path.
 
-### key-path spending
+## key-path spending
 
 In key-path, you can use internal key to unlock. In this case, as witness, we provide a valid Schnorr signature for the public key in the scriptPubkey of P2TR, and `SimpleBuilder` supports derivation of the private key corresponding to this public key.
 
@@ -88,7 +88,7 @@ tx.in[0].script_witness.stack << sig
 tx.to_hex
 ```
 
-### script-path spending
+## script-path spending
 
 When unlocking using script-path, provide as witness the script to be used for unlocking, the internal public key, and a proof that the script is included in the tree. In addition to that, the elements needed to unlock the script.
 
