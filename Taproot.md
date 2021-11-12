@@ -184,12 +184,15 @@ tx.verify_input_sig(index, prevouts[index].script_pubkey, amount: prevouts[index
 
 The existing classes have been extended with the following Taproot-related features.
 
-* `Bitcoin::Key`
-   * Add `x_only_pubkey` method to return the x-corodinate only public key (hex format).
-   * Add `from_xonly_pubkey` class method to generate a `Bitcoin::Key` object from x-only public key.
-   * `sign` method supports the `:algo` keyword argument to specify the signature algorithm, and generates a Schnoor signature with `:shcnorr`.
-* `Bitcoin::Script`
-   * Add `pt2r?` method to check whether the script is a P2TR scriptPubkey or not.
-   * `to_addr` method now returns Bech32m address if the script is P2TR.
-* `Bitcoin::Tx`
-   * `sighash_for_input` and `verify_input_sig` now support P2TR output.
+## `Bitcoin::Key`
+  
+* Add `x_only_pubkey` method to return the x-corodinate only public key (hex format).
+* Add `from_xonly_pubkey` class method to generate a `Bitcoin::Key` object from x-only public key.
+* `sign` method supports the `:algo` keyword argument to specify the signature algorithm, and generates a Schnoor signature with `:shcnorr`.
+
+## `Bitcoin::Script`
+* Add `pt2r?` method to check whether the script is a P2TR scriptPubkey or not.
+* `to_addr` method now returns Bech32m address if the script is P2TR.
+
+## `Bitcoin::Tx`
+* `sighash_for_input` and `verify_input_sig` now support P2TR output.
