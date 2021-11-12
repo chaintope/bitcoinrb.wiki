@@ -81,7 +81,7 @@ sighash = tx.sighash_for_input(0, sig_version: :taproot, prevouts: prevouts, has
 # Calculate schnorr signature
 sig = key.sign(sighash, algo: :schnorr)
 
-# Set signature to input
+# Set signature to input(If hash_type is not default, hash_type must also be given at the end).
 tx.in[0].script_witness.stack << sig
 
 # Output tx payload.
