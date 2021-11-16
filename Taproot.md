@@ -157,16 +157,8 @@ tx.to_hex
 # Create tx checker where prevouts is the set of `Bitcoin::TxOut` objects that the Tx inputs refer to.
 checker = Bitcoin::TxChecker.new(tx: tx, input_index: index, prevouts: prevouts)
 
-# Set the flag used to check for consensus, to be included in the STANDARD when P2TR is activated.
-flags = STANDARD_SCRIPT_VERIFY_FLAGS | 
-  SCRIPT_VERIFY_TAPROOT |
-  SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_TAPROOT_VERSION |
-  SCRIPT_VERIFY_DISCOURAGE_UNKNOWN_ANNEX | 
-  SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS |
-  SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_PUBKEYTYPE
-
 # Initialize interpreter.
-i = Bitcoin::ScriptInterpreter.new(flags: flags, checker: checker)
+i = Bitcoin::ScriptInterpreter.new(checker: checker)
 
 # Run interpreter
 i.verify_script(tx.in[index].script_sig, prevouts[index].script_pubkey, tx.in[index].script_witness)
@@ -176,8 +168,19 @@ i.verify_script(tx.in[index].script_sig, prevouts[index].script_pubkey, tx.in[in
 If you simply want to verify the signature of Tx, you can do so using `Tx#verify_input_sig`.
 
 ```ruby
-tx.verify_input_sig(index, prevouts[index].script_pubkey, amount: prevouts[index].value, flags: flags, prevouts: prevouts)
+tx.verify_input_sig(index, prevouts[index].script_pubkey, amount: prevouts[index].value, prevouts: prevouts)
 => true
+```
+
+If you are evaluating Taproo-related scripts in versions earlier than v1.0.0, you need to use the following flags:
+
+```ruby
+flags = STANDARD_SCRIPT_VERIFY_FLAGS | 
+  SCRIPT_VERIFY_TAPROOT |
+  SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_TAPROOT_VERSION |
+  SCRIPT_VERIFY_DISCOURAGE_UNKNOWN_ANNEX | 
+  SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS |
+  SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_PUBKEYTYPE
 ```
 
 # Extension of existing classes
