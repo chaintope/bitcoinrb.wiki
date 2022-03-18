@@ -63,7 +63,7 @@ There are any other useful methods.
 
 ```ruby
 script_pubkey = Bitcoin::Script.to_p2pkh('46c2fbfbecc99a63148fa076de58cf29b0bcf0b0')
-script_sig = Bitcoin::Script.new << <sig> <pubkey>
+script_sig = Bitcoin::Script.new << <sig> << <pubkey>
 
 tx_checker = Bitcoin::TxChecker.new(tx: <Bitcoin::Tx instance>, input_index: 0, amount: <value per satoshi>)
 interpreter = Bitcoin::ScriptInterpreter.new(flags: Bitcoin::STANDARD_SCRIPT_VERIFY_FLAGS, checker: tx_checker)
