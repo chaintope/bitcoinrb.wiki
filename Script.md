@@ -44,7 +44,7 @@ script = Bitcoin::Script.to_p2pkh('46c2fbfbecc99a63148fa076de58cf29b0bcf0b0')
 script = Bitcoin::Script.to_p2wpkh('46c2fbfbecc99a63148fa076de58cf29b0bcf0b0')
 
 # create P2SH script with the current script as the redeem script.
-p2sh = script.to_ps2sh
+p2sh = script.to_p2sh
 
 # create multisig script.
 k1 = '021525ca2c0cbd42de7e4f5793c79887fbc8b136b5fe98b279581ef6959307f9e9'
