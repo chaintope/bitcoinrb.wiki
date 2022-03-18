@@ -65,7 +65,7 @@ ext_pubkey.to_base58
 => xpub6B9vzW7YSyv27mGvsH43t6wn3MfmVAjWPVp7Nhjox4htbDYvz5ziCL59kFGzpowJG9PusKfGuBC5M4VtAyign9k8JdkeK6uqeCcGKzorvuV
 
 # recover extended private key from serialized one
-ext_privkey = ext_privkey = Bitcoin::ExtKey.from_base58('xprv9xAaazaeccMiuHCTmFX3Wy13VKqH5i1f2GtWaKLCPjAuiRDnSYgTeXkftzvwM3iw81DHj3pBbrqeqXzaxk9pK9NsZ3NnoGByvwVh2DqptmF')
+ext_privkey = Bitcoin::ExtKey.from_base58('xprv9xAaazaeccMiuHCTmFX3Wy13VKqH5i1f2GtWaKLCPjAuiRDnSYgTeXkftzvwM3iw81DHj3pBbrqeqXzaxk9pK9NsZ3NnoGByvwVh2DqptmF')
 
 # recover extended public key from serialized one
 ext_pubkey = Bitcoin::ExtPubkey.from_base58('xpub6B9vzW7YSyv27mGvsH43t6wn3MfmVAjWPVp7Nhjox4htbDYvz5ziCL59kFGzpowJG9PusKfGuBC5M4VtAyign9k8JdkeK6uqeCcGKzorvuV')
