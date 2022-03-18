@@ -37,7 +37,7 @@ seed = mnemonic.to_seed(word_list)
 => a555426999448df9022c3afc2ed0e4aebff3a0ac37d8a395f81412e14994efc960ed168d39a80478e0467a3d5cfc134fef2767c1d3a27f18e3afeb11bfc8e6ad
 
 # if there is a passphrase
-seed = mnemonic.mnemonic.to_seed(word_list, passphrase: 'TREZOR')
+seed = mnemonic.to_seed(word_list, passphrase: 'TREZOR')
 => 7b4a10be9d98e6cba265566db7f136718e1398c71cb581e1b2f464cac1ceedf4f3e274dc270003c670ad8d02c4558b2f8e39edea2775c9e232c7cb798b069e88
 ```
 
