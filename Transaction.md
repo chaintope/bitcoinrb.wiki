@@ -30,7 +30,7 @@ tx.out << Bitcoin::TxOut.new(value: 15000, script_pubkey: Bitcoin::Script.parse_
 # if you use CLTV, set version 2
 tx.version = 2
 
-# sgin transaction
+# sign transaction
 input_index = 0
 script_pubkey = Bitcoin::Script.parse_from_payload('00141d0f172a0ecb48aee1be1f2687d2963ae33f71a1'.htb) # script pubkey of input 0
 
