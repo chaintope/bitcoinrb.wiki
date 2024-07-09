@@ -6,4 +6,4 @@ Welcome to the bitcoinrb wiki! This wiki describe a sample of `bitcoinrb` usage.
 * [P2P message](https://github.com/chaintope/bitcoinrb/wiki/P2P-Message) describe how to handle [P2P messages](https://en.bitcoin.it/wiki/Protocol_documentation#Message_types) used in Bitcoin.
 * [Sign message](https://github.com/chaintope/bitcoinrb/wiki/Sign-message) describe how to sign and verify a Bitcoin message.
 * [Taproot](https://github.com/chaintope/bitcoinrb/wiki/Taproot) support.
-* [Output Script Descriptor](https://github.com/chaintope/bitcoinrb/wiki/) usage.
+* [Output Script Descriptor](https://github.com/chaintope/bitcoinrb/wiki/Output-Script-Descriptor) usage.
