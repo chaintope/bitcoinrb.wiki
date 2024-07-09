@@ -214,7 +214,7 @@ desc = Bitcoin::Descriptor.parse("wpkh([00aabbcc/0]033d65a099daf8d973422e75f78c2
 
 Calling the to_s method on each descriptor class will output the descriptor as a string. If the `checksum` argument is set to true, a checksum is added.
 
-```
+```ruby
 include Bitcoin::Descriptor
 
 desc = pk("L4rK1yDtCWekvXuE6oXD9jCYfFNV2cWRpVuPLBcCU2z8TrisoyY1")
