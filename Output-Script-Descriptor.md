@@ -203,7 +203,7 @@ puts desc.to_hex
 => ''
 ```
 
-# Parse the descriptor as a string
+# Parse the descriptor string
 
 The `Bitcoin::Descriptor#parse` method parses a string into a descriptor and generates the corresponding descriptor. If a checksum is provided, it will also be verified.
 
