@@ -21,6 +21,7 @@ puts desc.to_hex
 
 ```ruby
 include Bitcoin::Descriptor
+
 desc = pkh("[deadbeef/1/2'/3/4']L4rK1yDtCWekvXuE6oXD9jCYfFNV2cWRpVuPLBcCU2z8TrisoyY1")
 
 puts desc.to_script
