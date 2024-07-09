@@ -1,6 +1,6 @@
 # Bitcoin::Descriptor module
 
-Include `the Bitcoin::Descriptor` module provides methods for working with descriptors. Each descriptor has a `to_script` method that returns the corresponding output script object (`Bitcoin::Script`) and a `to_hex` method that returns its hex value.
+Include `Bitcoin::Descriptor` module provides methods for working with descriptors. Each descriptor has a `to_script` method that returns the corresponding output script object (`Bitcoin::Script`) and a `to_hex` method that returns its hex value.
 
 Please refer to each BIP for the specifications of each descriptor ([BIP-380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki), [BIP-381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP-382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP-383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki), [BIP-384](https://github.com/bitcoin/bips/blob/master/bip-0384.mediawiki), [BIP-385](https://github.com/bitcoin/bips/blob/master/bip-0385.mediawiki), [BIP-386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki), [BIP-387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki)).
 
