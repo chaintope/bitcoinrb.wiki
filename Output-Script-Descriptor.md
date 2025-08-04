@@ -2,7 +2,9 @@
 
 Include `Bitcoin::Descriptor` module provides methods for working with descriptors. Each descriptor has a `to_script` method that returns the corresponding output script object (`Bitcoin::Script`) and a `to_hex` method that returns its hex value.
 
-Please refer to each BIP for the specifications of each descriptor ([BIP-380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki), [BIP-381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP-382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP-383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki), [BIP-384](https://github.com/bitcoin/bips/blob/master/bip-0384.mediawiki), [BIP-385](https://github.com/bitcoin/bips/blob/master/bip-0385.mediawiki), [BIP-386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki), [BIP-387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki)).
+Please refer to each BIP for the specifications of each descriptor ([BIP-380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki), [BIP-381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP-382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP-383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki), [BIP-384](https://github.com/bitcoin/bips/blob/master/bip-0384.mediawiki), [BIP-385](https://github.com/bitcoin/bips/blob/master/bip-0385.mediawiki), [BIP-386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki), [BIP-387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki), [BIP-390](https://github.com/bitcoin/bips/blob/master/bip-0390.mediawiki)).
+
+Note: The library does not support `*` and multipath (such as `<NUM;NUM;...>`) in the key derivation path, since the number of keys to derive is unknown.
 
 ## pk()
 
@@ -198,10 +200,35 @@ desc = tr('50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0',
                               "xpub68NZiKmJWnxxS6aaHmn81bvJeTESw724CRDs6HbuccFQN9Ku14VQrADWgqbhhTHBaohPX4CjNLf9fq9MYo6oDaPPLPxSb7gwQN3ih19Zm4Y/0/0/0"))
 
 puts desc.to_script
-=> ''
+=> '1 abd47468515223f58a1a18edfde709a7a2aab2b696d59ecf8c34f0ba274ef772'
 puts desc.to_hex
-=> ''
+=> '5120abd47468515223f58a1a18edfde709a7a2aab2b696d59ecf8c34f0ba274ef772'
 ```
+
+## musig()
+
+```ruby
+include Bitcoin::Descriptor
+
+desc = rawtr(musig(
+                     'KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU74sHUHy8S',
+                     '03dff1d77f2a671c5f36183726db2341be58feae1da2deced843240f7b502ba659',
+                     '023590a94e768f8e1815c2f24b4d80a8e3149316c3518ce7b7ad338368d038ca66'
+                   ))
+```
+
+The derivation path for the aggregate public key in the following expression(`musig(KEY, KEY, ...)/NUM/...`) is specified by the keyword argument path.
+
+```ruby
+desc = tr(musig(
+                  'xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL',
+                  'xpub68NZiKmJWnxxS6aaHmn81bvJeTESw724CRDs6HbuccFQN9Ku14VQrADWgqbhhTHBaohPX4CjNLf9fq9MYo6oDaPPLPxSb7gwQN3ih19Zm4Y',
+                  path: '/0/0'
+                ),
+                pk('f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9')
+                )
+```
+
 
 # Parse the descriptor string
 
