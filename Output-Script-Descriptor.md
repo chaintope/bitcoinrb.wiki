@@ -217,7 +217,7 @@ desc = rawtr(musig(
                    ))
 ```
 
-The derivation path for the aggregate public key in the following expression(`musig(KEY, KEY, ...)/NUM/...`) is specified by the keyword argument path.
+The derivation path for the aggregate public key in the following expression(`musig(KEY, KEY, ...)/NUM/...`) is specified by the keyword argument `path`.
 
 ```ruby
 desc = tr(musig(
